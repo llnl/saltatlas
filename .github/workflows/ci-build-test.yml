@@ -2,18 +2,23 @@ name: CI Test
 
 on: [ push, pull_request ]
 
+permissions:
+  contents: read
+
 jobs:
   build-and-test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         use-metall: ["ON","OFF"]
     steps:
       - &checkout
         uses: actions/checkout@v4
-      - &install_openmpi
-        name: Install OpenMPI
-        run: sudo apt-get install openmpi-bin libopenmpi-dev
+      - &install_dependencies
+        name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install g++-12 openmpi-bin libopenmpi-dev
       - name: Build
         run: |
           mkdir build && cd build
@@ -27,10 +32,10 @@ jobs:
           mpirun -np 2 ./test/common/test_data_reader 
 
   build-just-install:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - *checkout
-      - *install_openmpi
+      - *install_dependencies
       - name: Just install
         run: |
           mkdir build && cd build
