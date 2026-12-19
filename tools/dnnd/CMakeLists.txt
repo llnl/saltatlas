@@ -5,3 +5,7 @@ if (SALTATLAS_USE_METALL)
     add_executable(dnnd_add_knng_edges dnnd_add_knng_edges.cpp)
     target_link_libraries(dnnd_add_knng_edges PUBLIC saltatlas)
 endif ()
+
+
+add_executable(build_knng_bf build_knng_bf.cpp)
+target_link_libraries(build_knng_bf PUBLIC saltatlas Boost::unordered Boost::container)
